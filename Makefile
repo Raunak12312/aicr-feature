@@ -80,6 +80,10 @@ info: ## Prints the current project info
 tools-check: ## Verifies required tools are installed and shows version comparison
 	@bash tools/check-tools
 
+.PHONY: tools-check-windows
+tools-check-windows: ## Verifies the native Windows/PowerShell development prerequisites
+	@pwsh -NoProfile -ExecutionPolicy Bypass -File tools/check-tools.ps1
+
 .PHONY: tools-setup
 tools-setup: ## Setup development environment (installs all required tools). Use AUTO_MODE=true to skip prompts
 	@echo "Setting up development environment..."
